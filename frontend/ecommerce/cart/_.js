@@ -45,8 +45,8 @@ ecommerce.prototype.calculatetotal = function() {
 	}
 }
 
-ecommerce.prototype.remove = function(index) {
-  if(confirm('Confirme eliminación')){
+ecommerce.prototype.remove = async function(index) {
+  if(await (this.parent.modal.confirm('Confirme eliminación'))){
     this.doc.product.splice(index, 1);
     this.updateCart();
   }
@@ -76,7 +76,10 @@ ecommerce.prototype.create = async function(buy) {
       }
     }
     
-    await this.parent.modal.notify('Confirme envío de correo a ' + this.doc.email + ' y enviaremos toda la información necesaria');
+    const confirm = await this.parent.modal.confirm('Confirme envío de correo a ' + this.doc.email + ' y enviaremos toda la información necesaria');
+    if(!confirm) {
+      return;
+    }
     
 		this.parent.loader.active = true;
     
