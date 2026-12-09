@@ -1,0 +1,46 @@
+{
+  "contentSecurityPolicy": {
+    "reportOnly": true,
+    "directives": {
+      "reportTo": ["csp-endpoint"],
+      "reportUri": ["/csp-report"],
+      "scriptSrc": [
+        "'self'",
+        "'unsafe-inline'",
+        "'unsafe-eval'"
+      ],
+      "scriptSrcAttr": ["'unsafe-inline'"],
+      "styleSrc": [
+        "'self'",
+        "'unsafe-inline'"
+      ],
+      "imgSrc": [
+        "'self'",
+        "data:"
+      ],
+      "mediaSrc": [
+        "'self'",
+        "data:"
+      ],
+      "connectSrc": [
+        "'self'"
+      ],
+      "fontSrc": [
+        "'self'",
+        "data:"
+      ],
+      "frameSrc": [
+        "'self'"
+      ],
+      "workerSrc": ["'self'", "blob:"]
+    }
+  },
+  "strictTransportSecurity": {
+    "maxAge": 300,
+    "includeSubDomains": true,
+    "preload": false
+  },
+  "crossOriginResourcePolicy": {
+    "policy": "same-site"
+  }
+}
