@@ -6,6 +6,28 @@ const axios = require('axios');
 const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
 const request = require('cl.jotacalderon.cf.framework/lib/request');
 
+const apiBase = '/api/integration';
+
+const pathConfig = '/archivosprivados/configuraciones/flow.json';
+const pathEncoded = Buffer.from(pathConfig, 'utf8').toString('base64');
+
+const getBaseURL = function(domain) {
+  if (process.env.NODE_ENV === 'production' && process.env.FRONT_MULTIDOMAIN === '1') {
+    return 'https://archivosprivados.' + domain;
+  } else {
+    return process.env.HOST_ARCHIVOSPRIVADOS;
+  }
+}
+
+const getOptions = function(domain) {
+  return {
+    headers: {
+      'user-agent': 'cf.ecommerce',
+      'origin': 'ecommerce.' + domain
+    }
+  }
+}
+
 const FLOW_URLS = {
   production: 'https://www.flow.cl/api',
   integration: 'https://sandbox.flow.cl/api'
@@ -20,35 +42,50 @@ const FLOW_STATUS = {
 };
 
 // Funcion que valida si existe configuracion flow, utilizado cuando se genera la cotización
-async function has(host, getFile) {
+async function has(domain, getFile) {
   try {
     
-    const hostArchivosPrivadosProduction = 'https://' + 'archivosprivados.' + host;
-    const hostArchivosPrivados = (process.env.NODE_ENV === 'production' && process.env.FRONT_MULTIDOMAIN === '1') ? hostArchivosPrivadosProduction : process.env.HOST_ARCHIVOSPRIVADOS;
+    const baseURL = getBaseURL(domain);
+    const options = getOptions(domain);
     
-    const respuesta = await request.get(
-      hostArchivosPrivados + '/api/integration/get/L2FyY2hpdm9zcHJpdmFkb3MvY29uZmlndXJhY2lvbmVzL2Zsb3cuanNvbg==',
-      {
-        headers: {
-          'user-agent': 'cf.ecommerce',
-          'origin': 'ecommerce.' + host
-        },
-      }
-    );
+    // 1. Verificar existencia
+    const existsResponse = await request.get(`${baseURL}${apiBase}/exists/${pathEncoded}`, options);
     
-    switch(respuesta.data.statusCode) {
-      case 404:
-        return false;
-      break;
-      case 200:
-        if(getFile) {
-          return JSON.parse(respuesta.data.body);
-        }
-        return true;
-      break;
+    logger.info(existsResponse);
+    
+    if (existsResponse?.data?.statusCode !== 200) {
+      logger.error(domain);
+      logger.error('exist');
+      logger.error(existsResponse);
+      return false;
     }
     
-    throw new Error(respuesta);
+    const existsJson = JSON.parse(existsResponse.data.body);
+    
+    if (existsJson.data !== true) {
+      return false;
+    }
+    
+    if(getFile) {
+      const contentResponse = await request.get(`${baseURL}${apiBase}/get/${pathEncoded}`, options);
+
+      logger.info(contentResponse);
+      
+      if(contentResponse.data.statusCode === 200) {
+        
+        const json = JSON.parse(contentResponse.data.body);
+        return json;
+        
+      } else {
+        
+        logger.error(domain);
+        logger.error('get');
+        logger.error(contentResponse);
+        return false;
+      }
+    } else {
+      return true;
+    }
     
   } catch(error) {
     logger.error(error);
