@@ -43,8 +43,6 @@ async function has(domain, getFile) {
     // 1. Verificar existencia
     const existsResponse = await request.get(`${baseURL}${apiBase}/exists/${pathEncoded}`, options);
     
-    logger.info(existsResponse);
-    
     if (existsResponse?.data?.statusCode !== 200) {
       logger.error(domain);
       logger.error('exist');
@@ -60,8 +58,6 @@ async function has(domain, getFile) {
     
     if(getFile) {
       const contentResponse = await request.get(`${baseURL}${apiBase}/get/${pathEncoded}`, options);
-
-      logger.info(contentResponse);
       
       if(contentResponse.data.statusCode === 200) {
         
@@ -114,7 +110,7 @@ async function getWebpay(host) {
 // Crear transacción
 async function crearTransaccion(host, buyOrder, sessionId, mount, returnUrl) {
   const webpay = await getWebpay(host);
-  const response = webpay.create(
+  const response = await webpay.create(
     buyOrder,
     sessionId,
     mount,
@@ -129,7 +125,7 @@ async function crearTransaccion(host, buyOrder, sessionId, mount, returnUrl) {
 // Confirmar transacción (después del retorno del usuario)
 async function confirmarTransaccion(host, token) {
   const webpay = await getWebpay(host);
-  const response = webpay.commit(token);
+  const response = await webpay.commit(token);
 
   // response.response_code === 0  → aprobada
   // response.status               → 'AUTHORIZED', 'FAILED', etc.
