@@ -7,7 +7,9 @@
       "scriptSrc": [
         "'self'",
         "'unsafe-inline'",
-        "'unsafe-eval'"
+        "'unsafe-eval'",
+        "https://www.google.com/recaptcha/",
+        "https://www.gstatic.com/recaptcha/"
       ],
       "scriptSrcAttr": ["'unsafe-inline'"],
       "styleSrc": [
@@ -23,14 +25,17 @@
         "data:"
       ],
       "connectSrc": [
-        "'self'"
+        "'self'",
+        "https://www.google.com/recaptcha/"
       ],
       "fontSrc": [
         "'self'",
         "data:"
       ],
       "frameSrc": [
-        "'self'"
+        "'self'",
+        "https://www.google.com/recaptcha/",
+        "https://recaptcha.google.com/recaptcha/"
       ],
       "workerSrc": ["'self'", "blob:"]
     }
