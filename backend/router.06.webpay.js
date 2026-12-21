@@ -1,8 +1,6 @@
-'use strict';
+import controlador from './lib/06.webpay/controller.js';
 
-const controlador = require('./lib/06.webpay/controller');
-
-module.exports = {
+export default {
   /**
    * @swagger
    * /api/webpay/start/{order}:

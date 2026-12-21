@@ -1,8 +1,6 @@
-'use strict';
+import controlador from './lib/02.sitemap/controller.js';
 
-const controlador = require('./lib/02.sitemap/controller');
-
-module.exports = {
+export default {
   /**
    * @swagger
    * /sitemap.xml:

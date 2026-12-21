@@ -1,8 +1,6 @@
-'use strict';
+import controlador from './lib/07.flow/controller.js';
 
-const controlador = require('./lib/07.flow/controller');
-
-module.exports = {
+export default {
   /**
    * @swagger
    * /api/flow/start/{order}:

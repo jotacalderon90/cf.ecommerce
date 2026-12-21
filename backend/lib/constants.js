@@ -1,6 +1,4 @@
-'use strict';
-
-module.exports = {
+export default {
   ok: 'Servicio ejecutado correctamente',
   error: {
     interno: 'Error interno',

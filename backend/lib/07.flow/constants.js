@@ -1,6 +1,4 @@
-'use strict';
-
-const constants = require('../constants');
+import constants from '../constants.js';
 
 const _constants = structuredClone(constants);
 
@@ -20,4 +18,4 @@ _constants.error.rest.cart_notvalidmount = 'flow retorno un monto inválido a la
 _constants.error.rest.cart_notproccesed = 'No se pudo procesar el pago';
 _constants.error.rest.cart_proccesed = 'El documento ya está marcado como procesado';
 
-module.exports = _constants;
+export default _constants;

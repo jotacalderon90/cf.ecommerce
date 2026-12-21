@@ -1,14 +1,15 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+import request from 'cl.jotacalderon.cf.framework/lib/request.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
-const request = require('cl.jotacalderon.cf.framework/lib/request');
+import repo from '../_repository/_.js';
+import flow from '../flow.js';
 
-const { cart } = require('../_repository/_');
-const flow = require('../flow');
+import constants from './constants.js';
 
-const constants = require('./constants');
+const logger = log(import.meta.filename);
+const { cart } = repo;
 
-module.exports = {
+export default {
   
   flow_start: async function(input) {
     try {

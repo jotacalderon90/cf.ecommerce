@@ -1,14 +1,14 @@
-'use strict';
+import { DateTime } from 'luxon';
 
-const { DateTime } = require('luxon');
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
+import constants from './constants.js';
+import repo from '../_repository/_.js';
 
-const constants = require('./constants');
+const logger = log(import.meta.filename);
+const { ecommerce } = repo;
 
-const { ecommerce } = require('../_repository/_');
-
-module.exports = {
+export default {
   sitemap: async function (host) {
     let xml = '';
     try {

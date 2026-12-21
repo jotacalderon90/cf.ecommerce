@@ -1,8 +1,8 @@
-const prettierPlugin = require('eslint-plugin-prettier');
-const prettierConfig = require('eslint-config-prettier');
-const globals = require('globals');
+import prettierPlugin from 'eslint-plugin-prettier';
+import prettierConfig from 'eslint-config-prettier';
+import globals from 'globals';
 
-module.exports = [
+export default [
   {
     ignores: ['node_modules/', 'coverage/', 'frontend/'],
   },
@@ -12,26 +12,10 @@ module.exports = [
     },
     languageOptions: {
       ecmaVersion: 'latest',
+      sourceType: 'module',
       globals: {
-        require: 'readonly',
-        module: 'readonly',
-        exports: 'readonly',
-        __dirname: 'readonly',
-        __filename: 'readonly',
-        process: 'readonly',
-        console: 'readonly',
-        // Jest globals
-        describe: 'readonly',
-        it: 'readonly',
-        test: 'readonly',
-        expect: 'readonly',
-        beforeEach: 'readonly',
-        afterEach: 'readonly',
-        beforeAll: 'readonly',
-        afterAll: 'readonly',
-        //20260403:rarito
-        ...globals.node, // 👈 incluye Buffer, process, __dirname, etc.
-        ...globals.jest, // 👈 incluye describe, it, expect, etc.
+        ...globals.node,
+        ...globals.jest,
       },
     },
     rules: {

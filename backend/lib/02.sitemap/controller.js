@@ -1,11 +1,11 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
+import constants from './constants.js';
+import service from './service.js';
 
-const constants = require('./constants');
-const service = require('./service');
+const logger = log(import.meta.filename);
 
-module.exports = {
+export default {
   sitemap: async function (req, res) {
     let sitemap = '';
     try {

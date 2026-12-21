@@ -1,14 +1,11 @@
-'use strict';
+import mongo from './mongo/index.js';
 
-const validMotor = ['mongo'];
+const motores = { mongo };
+const motor = process.env.DB_MOTOR;
 
-if (validMotor.indexOf(process.env.DB_MOTOR) === -1) {
-  console.log('Motor de BD inválido');
-  process.exit(0);
+if (!motores[motor]) {
+  console.error('Motor de BD inválido');
+  process.exit(1);
 }
 
-module.exports = {
-  ecommerce: require('./' + process.env.DB_MOTOR + '/ecommerce'),
-  setting: require('./' + process.env.DB_MOTOR + '/setting'),
-  cart: require('./' + process.env.DB_MOTOR + '/cart'),
-};
+export default motores[motor];

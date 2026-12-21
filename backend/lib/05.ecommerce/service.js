@@ -1,17 +1,18 @@
-'use strict';
+import { DateTime } from 'luxon';
 
-const { DateTime } = require('luxon');
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+import request from 'cl.jotacalderon.cf.framework/lib/request.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
-const request = require('cl.jotacalderon.cf.framework/lib/request');
+import repo from '../_repository/_.js';
+import webpay from '../webpay.js';
+import flow from '../flow.js';
 
-const { ecommerce, cart } = require('../_repository/_');
-const webpay = require('../webpay');
-const flow = require('../flow');
+import constants from './constants.js';
 
-const constants = require('./constants');
+const logger = log(import.meta.filename);
+const { ecommerce, cart } = repo;
 
-module.exports = {
+export default {
   view: async function (input) {
     try {
       

@@ -1,15 +1,15 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
+import _domain from '../domain.js';
+import _view from '../view.js';
 
-const _domain = require('../domain');
-const _view = require('../view');
+import constants from './constants.js';
+import validator from './validator.js';
+import service from './service.js';
 
-const constants = require('./constants');
-const validator = require('./validator');
-const service = require('./service');
+const logger = log(import.meta.filename);
 
-module.exports = {
+export default {
   
   flow_start: async function(req,res) {
     const host = _domain.getParentDomain(req.headers.host);

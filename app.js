@@ -1,1 +1,3 @@
-require('cl.jotacalderon.cf.framework')();
+import framework from 'cl.jotacalderon.cf.framework';
+
+framework();

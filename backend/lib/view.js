@@ -1,12 +1,12 @@
-'use strict';
+import fs from 'fs';
 
-const fs = require('fs');
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
+const logger = log(import.meta.filename);
 
 const fileCache = new Map();
 
-module.exports = async function (view_path, host) {
+export default async function (view_path, host) {
   const id = view_path + host;
   let response = view_path;
   try {

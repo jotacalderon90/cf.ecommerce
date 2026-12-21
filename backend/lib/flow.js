@@ -1,10 +1,10 @@
-'use strict';
+import crypto from 'node:crypto';
+import axios from 'axios';
 
-const crypto = require('node:crypto');
-const axios = require('axios');
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+import request from 'cl.jotacalderon.cf.framework/lib/request.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
-const request = require('cl.jotacalderon.cf.framework/lib/request');
+const logger = log(import.meta.filename);
 
 const apiBase = '/api/integration';
 
@@ -244,4 +244,4 @@ async function obtenerEstadoPorOrden(host, buyOrder) {
   }
 }
 
-module.exports = { has, crearTransaccion, confirmarTransaccion, obtenerEstadoPorOrden };
+export default { has, crearTransaccion, confirmarTransaccion, obtenerEstadoPorOrden };

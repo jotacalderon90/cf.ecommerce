@@ -1,15 +1,15 @@
-'use strict';
-
-const {
+import {
   WebpayPlus,
   Options,
   IntegrationApiKeys,
   Environment,
   IntegrationCommerceCodes
-} = require('transbank-sdk');
+} from 'transbank-sdk';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
-const request = require('cl.jotacalderon.cf.framework/lib/request');
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+import request from 'cl.jotacalderon.cf.framework/lib/request.js';
+
+const logger = log(import.meta.filename);
 
 const apiBase = '/api/integration';
 
@@ -132,4 +132,4 @@ async function confirmarTransaccion(host, token) {
   return response;
 }
 
-module.exports = { has, crearTransaccion, confirmarTransaccion };
+export default { has, crearTransaccion, confirmarTransaccion };

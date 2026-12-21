@@ -1,6 +1,4 @@
-'use strict';
-
-module.exports = {
+export default {
   //recibe un host (archivospublicos.jotace.cl, www.comercialastorga.cl, etc)
   //retorna el dominio padre, jotace.cl, comercialastorga.cl
   getParentDomain: function (host) {

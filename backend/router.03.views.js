@@ -1,8 +1,6 @@
-'use strict';
+import controlador from './lib/03.views/controller.js';
 
-const controlador = require('./lib/03.views/controller');
-
-module.exports = {
+export default {
   /**
    * @swagger
    * /:

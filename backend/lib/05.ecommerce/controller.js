@@ -1,17 +1,17 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+import response from 'cl.jotacalderon.cf.framework/lib/response.js';
+import recaptcha from 'cl.jotacalderon.cf.framework/lib/recaptcha.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
-const response = require('cl.jotacalderon.cf.framework/lib/response');
-const recaptcha = require('cl.jotacalderon.cf.framework/lib/recaptcha');
+import _domain from '../domain.js';
+import _view from '../view.js';
 
-const _domain = require('../domain');
-const _view = require('../view');
+import constants from './constants.js';
+import validator from './validator.js';
+import service from './service.js';
 
-const constants = require('./constants');
-const validator = require('./validator');
-const service = require('./service');
+const logger = log(import.meta.filename);
 
-module.exports = {
+export default {
   view: async function (req, res) {
     try {
       

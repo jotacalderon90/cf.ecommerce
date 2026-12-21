@@ -1,8 +1,6 @@
-'use strict';
+import controlador from './lib/04.api/controller.js';
 
-const controlador = require('./lib/04.api/controller');
-
-module.exports = {
+export default {
   /**
    * @swagger
    * /api/ecommerce/total:

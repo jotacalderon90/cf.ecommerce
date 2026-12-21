@@ -1,8 +1,6 @@
-'use strict';
+import controlador from './lib/05.ecommerce/controller.js';
 
-const controlador = require('./lib/05.ecommerce/controller');
-
-module.exports = {
+export default {
   /**
    * @swagger
    * /ecommerce/carro-de-solicitud:

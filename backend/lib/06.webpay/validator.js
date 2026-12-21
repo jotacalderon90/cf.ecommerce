@@ -1,6 +1,4 @@
-'use strict';
-
-const { z } = require('zod');
+import { z } from 'zod';
 
 
 //Opciones para retorno WebPay (solo token_ws, trio de anula o 4 por timeout)
@@ -19,7 +17,7 @@ const allFourFields = z.object({
   TBK_ID_SESION: z.string().min(1),
 }).strict();
 
-module.exports = {
+export default {
   
   webpay_start: z.object({
     order: z

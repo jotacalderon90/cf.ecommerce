@@ -1,6 +1,4 @@
-'use strict';
-
-const constants = require('../constants');
+import constants from '../constants.js';
 
 const _constants = structuredClone(constants);
 
@@ -16,4 +14,4 @@ _constants.error.duplicate = 'Error por dato duplicado en la base de datos';
 
 _constants.paginator = 50;
 
-module.exports = _constants;
+export default _constants;

@@ -1,15 +1,16 @@
-'use strict';
+import crypto from 'crypto';
 
-const crypto = require('crypto');
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+import redis from 'cl.jotacalderon.cf.framework/lib/redis.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
-const redis = require('cl.jotacalderon.cf.framework/lib/redis');
+import tagastree from '../tagastree.js';
+import view from '../view.js';
+import repo from '../_repository/_.js';
 
-const tagastree = require('../tagastree');
-const view = require('../view');
-const { ecommerce, setting } = require('../_repository/_');
+import constants from './constants.js';
 
-const constants = require('./constants');
+const logger = log(import.meta.filename);
+const { ecommerce, setting } = repo;
 
 //Algoritmo Fisher-Yates
 const shuffleArray = (array) => {
@@ -23,7 +24,7 @@ const shuffleArray = (array) => {
   return shuffled;
 };
 
-module.exports = {
+export default {
   index: async function (input) {
     try {
       const cacheKey = crypto

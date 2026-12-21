@@ -1,8 +1,6 @@
-'use strict';
+import controlador from './lib/01.default/controller.js';
 
-const controlador = require('./lib/01.default/controller');
-
-module.exports = {
+export default {
   /**
    * @swagger
    * /favicon.ico:

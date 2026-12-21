@@ -1,6 +1,4 @@
-'use strict';
-
-const constants = require('../constants');
+import constants from '../constants.js';
 
 const _constants = structuredClone(constants);
 
@@ -20,4 +18,4 @@ _constants.error.rest.cart_proccesed = 'El documento ya está marcado como proce
 
 _constants.error.rest.pago_ok = 'Problemas al cargar página de pago exitoso';
 
-module.exports = _constants;
+export default _constants;

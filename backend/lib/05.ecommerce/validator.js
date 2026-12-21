@@ -1,6 +1,4 @@
-'use strict';
-
-const { z } = require('zod');
+import { z } from 'zod';
 
 const noHtmlChars = (val) => !/[<>&"']/.test(val);
 const noTextChars = (val) => !/javascript|vbscript|onerror|onload/i.test(val);
@@ -10,7 +8,7 @@ const productSchema = z.object({
   cant: z.number().int().positive()
 });
 
-module.exports = {
+export default {
   view: z.object({
   
   }),
