@@ -15,7 +15,7 @@ export default {
    *         content:
    *           text/xml:
    *             schema:
-   *               type: object
+   *               type: string
    */
   //@route('/sitemap.xml')
   //@method(['get'])

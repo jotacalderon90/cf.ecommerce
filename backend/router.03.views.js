@@ -29,6 +29,13 @@ export default {
    *       - Views
    *     summary: Obtener pagina de categoria
    *     description: Obtener pagina de categoria
+   *     parameters:
+   *       - in: path
+   *         name: category_name
+   *         required: true
+   *         description: Nombre de la categoría del ecommerce
+   *         schema:
+   *           type: string
    *     responses:
    *       200:
    *         description: Respuesta en HTML
@@ -49,6 +56,13 @@ export default {
    *       - Views
    *     summary: Obtener pagina del artículo
    *     description: Obtener pagina del artículo
+   *     parameters:
+   *       - in: path
+   *         name: document_url
+   *         required: true
+   *         description: URL o slug del artículo
+   *         schema:
+   *           type: string
    *     responses:
    *       200:
    *         description: Respuesta en HTML

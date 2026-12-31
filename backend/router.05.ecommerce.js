@@ -17,11 +17,11 @@ export default {
    *             schema:
    *               type: string
    */
-	//@route('/ecommerce/carro-de-solicitud')
-	//@method(['get'])
-	view: controlador.view,
-  
-	/**
+  //@route('/ecommerce/carro-de-solicitud')
+  //@method(['get'])
+  view: controlador.view,
+
+  /**
    * @swagger
    * /api/ecommerce:
    *   post:
@@ -29,6 +29,40 @@ export default {
    *       - Ecommerce
    *     summary: Generar cotización
    *     description: Generar cotización
+   *     requestBody:
+   *       required: true
+   *       content:
+   *         application/json:
+   *           schema:
+   *             type: object
+   *             required:
+   *               - email
+   *               - product
+   *             properties:
+   *               email:
+   *                 type: string
+   *               subject:
+   *                 type: string
+   *               message:
+   *                 type: string
+   *               template:
+   *                 type: string
+   *               g-recaptcha-response:
+   *                 type: string
+   *                 description: Requerido en producción cuando RECAPTCHA_PRIVATE está configurado
+   *               product:
+   *                 type: array
+   *                 minItems: 1
+   *                 items:
+   *                   type: object
+   *                   required:
+   *                     - id
+   *                     - cant
+   *                   properties:
+   *                     id:
+   *                       type: string
+   *                     cant:
+   *                       type: integer
    *     responses:
    *       200:
    *         description: OK
@@ -37,7 +71,7 @@ export default {
    *             schema:
    *               type: object
    */
-	//@route('/api/ecommerce')
-	//@method(['post'])
-	api: controlador.api,
+  //@route('/api/ecommerce')
+  //@method(['post'])
+  api: controlador.api,
 };
